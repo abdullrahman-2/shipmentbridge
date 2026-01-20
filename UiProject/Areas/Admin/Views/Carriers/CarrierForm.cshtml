@@ -1,0 +1,41 @@
+﻿@model BussinesLayer.Dto.DtoCarrier
+
+@section Links {
+    <link rel="stylesheet" href="~/Admin/assets/vendors/select2/select2.min.css">
+    <link rel="stylesheet" href="~/Admin/assets/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">//</h4>  
+            <form asp-controller="Carriers" asp-action="Save" asp-area="admin" enctype="multipart/form-data" class="forms-sample">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <input asp-for="id" type="hidden" class="form-control">  
+
+                <div class="form-group">
+                    <label for="inputCarrierName">Name</label>  
+                    <input asp-for="CarrierName" type="text" class="form-control" id="inputCarrierName" placeholder="//">
+                    <span asp-validation-for="CarrierName" class="text-danger"></span>
+                </div>
+
+               
+
+                <button type="submit" class="btn btn-gradient-primary me-2">@Actions.Submit</button>
+                <a asp-action="CarrierList" asp-controller="Carriers" asp-area="Admin" class="btn btn-light">@Actions.Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Admin/assets/vendors/select2/select2.min.js"></script>
+    <script src="~/Admin/assets/vendors/typeahead.js/typeahead.bundle.min.js"></script>
+    <script src="~/Admin/assets/js/file-upload.js"></script>
+    <script src="~/Admin/assets/js/typeahead.js"></script>
+    <script src="~/Admin/assets/js/select2.js"></script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

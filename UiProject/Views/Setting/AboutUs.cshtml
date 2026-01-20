@@ -1,0 +1,49 @@
+﻿@model DtoSetting
+ 
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2 text-center mb-5">
+            <h1 class="display-4 fw-bold">@Model.CompanyName</h1>
+            <p class="lead text-muted mt-3">@Model.BriefDescription</p>
+            <hr class="w-25 mx-auto" />
+        </div>
+
+        <div class="col-12 mb-5">
+            <div class="card border-0 shadow-sm p-4">
+                <h3 class="mb-4 text-primary">قصتنا ورؤيتنا</h3>
+                <div style="line-height: 1.8;">
+                    @Html.Raw(Model.AboutText?.Replace("\n", "<br />"))
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold"><i class="fas fa-headset me-2 text-primary"></i>تواصل معنا</h5>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-2"><strong>البريد:</strong> @Model.OfficialEmail</li>
+                        <li class="mb-2"><strong>الهاتف:</strong> @Model.SupportPhone</li>
+                        <li class="mb-2"><strong>العنوان:</strong> @Model.Address</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <h5 class="card-title fw-bold mb-4">تابعنا على</h5>
+                    <div class="social-links">
+                        @if (!string.IsNullOrEmpty(Model.FacebookUrl))
+                        {
+                            <a href="@Model.FacebookUrl" class="btn btn-outline-primary m-1" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        }
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,115 @@
+﻿/* الـ CSS الأصلي بتاعك بدون تعديل */
+#shipment-status-timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 20px 0;
+    padding: 0 10px;
+}
+
+.timeline-step {
+    text-align: center;
+    position: relative;
+    flex: 1;
+    color: #bbb;
+}
+
+    .timeline-step::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        background: #ccc;
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto 5px;
+    }
+
+    .timeline-step.active {
+        color: #007bff;
+        font-weight: bold;
+    }
+
+        .timeline-step.active::before {
+            background: #007bff;
+        }
+
+.wizard-progress {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    counter-reset: step;
+    padding-left: 0;
+}
+
+    .wizard-progress li {
+        position: relative;
+        text-align: center;
+        flex: 1;
+        font-size: 14px;
+        color: #bbb;
+    }
+
+        .wizard-progress li::before {
+            counter-increment: step;
+            content: counter(step);
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            display: block;
+            text-align: center;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            background-color: #ccc;
+            color: white;
+        }
+
+        .wizard-progress li.active::before,
+        .wizard-progress li.active {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        .wizard-progress li + li::after {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: -50%;
+            width: 100%;
+            height: 2px;
+            background-color: #ccc;
+            z-index: -1;
+        }
+
+        .wizard-progress li.active + li::after {
+            background-color: #007bff;
+        }
+
+/* --- الجزء الخاص بالـ Responsive (ده اللي هيظبط الموبايل) --- */
+@media (max-width: 768px) {
+    /* يخلي التايم لاين يلف تحت بعضه عشان ميبقاش محشور */
+    #shipment-status-timeline {
+        flex-wrap: wrap;
+    }
+
+    .timeline-step {
+        flex: 0 0 33.33%; /* يظهر 3 في السطر */
+        margin-bottom: 15px;
+        font-size: 12px;
+    }
+    /* يخلي شريط التقدم (الارقام) مريح اكتر */
+    .wizard-progress {
+        overflow-x: auto; /* يضيف تمرير بالعرض لو الكلام كتير */
+        padding-bottom: 10px;
+    }
+
+        .wizard-progress li {
+            font-size: 11px;
+            min-width: 70px; /* يحافظ على مسافة الخطوات */
+        }
+            /* يخفي الخطوط بين الدوائر في الموبايل عشان متبقاش مقطوعة */
+            .wizard-progress li + li::after {
+                display: none;
+            }
+}
+

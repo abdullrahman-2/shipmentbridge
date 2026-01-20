@@ -1,0 +1,82 @@
+﻿@model List<DtoCountry>
+@section Links {
+    <link href="~/modules/shipment/dashboardstyle.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+}
+<div class="card">
+    <div class="card-body">
+       
+      
+
+        <a asp-action="CountryForm" asp-controller="Country" class="btn btn-primary mb-3">@Actions.AddNew</a>
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>@Labels.NameAr</th>
+                    <th>@Labels.NameEn</th>
+                    <th>@Labels.Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var shippingType in Model)
+                {
+                    <tr>
+                        <td>@shippingType.CountryAname</td>
+                        <td>@shippingType.CountryEname</td>
+                        <td>
+                            <button onclick="DeleteFunction('@Url.Action("Delete", "Country", new { Id = shippingType.id })')"
+        class="btn btn-sm btn-danger me-2">
+    @Actions.Delete
+</button>
+
+                            <a asp-action="CountryForm" asp-controller="Country" asp-route-Id="@shippingType.id" class="btn btn-sm btn-info">@Actions.Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.20.0/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/pluginjs/javascript.js"></script>
+    <script>
+         function DeleteFunction(deleteUrl) {
+            AlertPlugins.DeletePluginfunction(deleteUrl);
+        }
+    </script>
+    @if (TempData["MessageType"] != null)
+    {
+        <script>
+            $(document).ready(function() {
+                let messageCase = parseInt(@TempData["MessageType"]);
+                console.log("messageCase value from TempData:", messageCase); // للتشخيص
+
+                switch(messageCase) {
+                    case 1: // رسالة نجاح الحفظ
+                        AlertPlugins.success('@Messages.SaveSuccessTitle', '@Messages.SaveSuccessMessage');
+                        break;
+                    case 2: // رسالة فشل الحفظ
+                        AlertPlugins.ErrorFunction('@Messages.SaveFailedTitle', '@Messages.SaveFailedMessage');
+                        break;
+                    case 3: // رسالة نجاح الحذف (بعد الـ redirect). هنا الحذف تم بالفعل.
+                        AlertPlugins.success('@Messages.DeleteSuccessTitle', '@Messages.DeleteSucessMessage');
+                        break;
+                    case 4: // رسالة فشل الحذف (بعد الـ redirect)
+                        AlertPlugins.ErrorFunction('@Messages.DeleteFailedTitle', '@Messages.DeleteFailedMessage');
+                        break;
+                    default:
+                        console.log("Unknown messageCase:", messageCase);
+                        break;
+                }
+            });
+        </script>
+    }
+}
+

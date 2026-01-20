@@ -1,0 +1,48 @@
+﻿@model DtoCity
+
+@section Links {
+    <link rel="stylesheet" href="~/Admin/assets/vendors/select2/select2.min.css">
+    <link rel="stylesheet" href="~/Admin/assets/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+}
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">@Labels.Cities</h4>
+            <form asp-controller="City" asp-action="save" asp-area="admin" enctype="multipart/form-data" class="forms-sample">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group">
+                    <label for="inputCityNameAr">@Labels.NameAr</label>
+                    <input asp-for="CityAname" type="text" class="form-control" id="inputCityNameAr" placeholder="@Labels.NameAr">
+                    <span asp-validation-for="CityAname" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label for="inputCityNameEn">@Labels.NameEn</label>
+                    <input asp-for="CityEname" type="text" class="form-control" id="inputCityNameEn" placeholder="@Labels.NameEn">
+                    <input asp-for="id" type="hidden" class="form-control">
+                    <span asp-validation-for="CityEname" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="countrySelect">@Shipping.CountryName</label> Changed id for label *
+                    <select asp-for="CountryId" asp-items="@(new SelectList( ViewBag.Contries,"id","CountryAname"))" class="form-control" id="countrySelect"></select>
+                    <span asp-validation-for="CountryId" class="text-danger"></span> 
+                </div>
+
+                <button type="submit" class="btn btn-gradient-primary me-2">@Actions.Submit</button>
+                <a asp-action="CityList" asp-controller="City" asp-area="Admin" class="btn btn-light">@Actions.Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Admin/assets/vendors/select2/select2.min.js"></script>
+    <script src="~/Admin/assets/vendors/typeahead.js/typeahead.bundle.min.js"></script>
+    <script src="~/Admin/assets/js/file-upload.js"></script>
+    <script src="~/Admin/assets/js/typeahead.js"></script>
+    <script src="~/Admin/assets/js/select2.js"></script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

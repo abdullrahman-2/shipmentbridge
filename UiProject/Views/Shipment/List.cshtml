@@ -1,0 +1,105 @@
+﻿@using WebAPI.Services
+@model PagedResult<DtoShippment>
+
+<div class="wshipping-content-block">
+    <div class="container">
+
+        <div class="d-none d-md-block">
+            <div class="row bg-dark text-white p-3 font-weight-bold rounded-top mx-0">
+                <div class="col-md-1">ID</div>
+                <div class="col-md-2">Dates</div>
+                <div class="col-md-3">From / To</div>
+                <div class="col-md-2">Details</div>
+                <div class="col-md-2">Cost</div>
+                <div class="col-md-2 text-center">Actions</div>
+            </div>
+        </div>
+
+        @foreach (var shipment in Model.Items)
+        {
+            <div class="row align-items-center bg-white p-3 mb-2 mb-md-0 border-bottom shadow-sm mx-0">
+                <div class="col-6 col-md-1 mb-2 mb-md-0">
+                    <span class="d-md-none text-muted small">ID: </span>
+                    <strong class="text-primary">#@shipment.id</strong>
+                </div>
+
+                <div class="col-6 col-md-2 mb-2 mb-md-0">
+                    <div class="small"><i class="fa fa-calendar-alt text-muted"></i> @shipment.ShipingDate.ToShortDateString()</div>
+                    <div class="small text-success font-weight-bold">@shipment.DelivryDate.ToShortDateString()</div>
+                </div>
+
+                <div class="col-12 col-md-3 mb-2 mb-md-0">
+                    <div class="text-truncate">
+                        <i class="fa fa-arrow-up text-primary small"></i> <strong>@shipment.Sender.SenderName</strong>
+                    </div>
+                    <div class="text-truncate text-muted small">
+                        <i class="fa fa-arrow-down text-success small"></i> @shipment.Receiver.ReceiverName
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <div class="badge badge-info px-2 py-1">@shipment.Weight KG</div>
+                    <div class="small text-muted mt-1">@shipment.Length x @shipment.Width cm</div>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <div class="d-md-none text-muted small">Rate:</div>
+                    <div class="h6 mb-0 text-primary font-weight-bold">@shipment.ShippingRate.ToString("C")</div>
+                </div>
+
+                <div class="col-12 col-md-2 text-center mt-3 mt-md-0">
+                    <div class="btn-group w-100">
+                        @if (shipment.CurrentState < 4)
+                        {
+                            <a href="/Shipment/Edit/@shipment.id" class="btn btn-outline-warning btn-sm">
+                                <i class="fa fa-edit"></i> <span class="d-md-none">Edit</span>
+                            </a>
+                            <a asp-action="Delete" asp-route-ShipmentId="@shipment.id" class="btn btn-outline-danger btn-sm" onclick="return confirm('Confirm Delete?')">
+                                <i class="fa fa-trash"></i> <span class="d-md-none">Delete</span>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+
+                    <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                        <a class="page-link" asp-action="List"
+                           asp-route-pageSize="@Model.PageSize"
+                           asp-route-currentPage="@(Model.CurrentPage - 1)"
+                           aria-label="Previous">
+                            <span aria-hidden="true">&laquo; Previous</span>
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                            <a class="page-link" asp-action="List"
+                               asp-route-pageSize="@Model.PageSize"
+                               asp-route-currentPage="@i">@i</a>
+                        </li>
+                    }
+
+                    <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                        <a class="page-link" asp-action="List"
+                           asp-route-pageSize="@Model.PageSize"
+                           asp-route-currentPage="@(Model.CurrentPage + 1)"
+                           aria-label="Next">
+                            <span aria-hidden="true">Next &raquo;</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="text-center text-muted small mt-2">
+                Showing Page @Model.CurrentPage of @Model.TotalPages (Total Items: @Model.TotalCount)
+            </div>
+        }
+    </div>
+</div>

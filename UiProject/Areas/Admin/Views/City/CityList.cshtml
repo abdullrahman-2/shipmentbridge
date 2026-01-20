@@ -1,0 +1,92 @@
+﻿@model List<DtoCity> 
+@section Links {
+    <link href="~/modules/shipment/dashboardstyle.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+}
+ 
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">@Labels.Cities</h4> @* Changed title for clarity, assuming you have Labels.CityListTitle *@
+       
+
+        @* Link to add a new City *@
+        <a asp-action="CityForm" asp-controller="City" asp-area="Admin" class="btn btn-primary mb-3">@Actions.AddNew</a>
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>@Labels.NameAr</th> @* Assumed CityAname is the Arabic name *@
+                    <th>@Labels.NameEn</th> @* Assumed CityEname is the English name *@
+                    <th>@Shipping.CountryName</th> @* Assumed CityEname is the English name *@
+                    <th>@Shipping.CountryName</th> @* Assumed CityEname is the English name *@
+ 
+                    <th>@Labels.Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var city in Model) @* Changed loop variable name for clarity *@
+                {
+                    <tr>
+                        <td>@city.CityAname</td> @* Accessing CityAname property *@
+                        <td>@city.CityEname</td> @* Accessing CityEname property *@
+                        <td>@city.CountryAname</td> @* Accessing CityEname property *@
+                        <td>@city.CountryEname</td> @* Accessing CityEname property *@
+
+                        <td>
+                            @* Delete Button *@
+                            <button onclick="DeleteFunction('@Url.Action("Delete", "City", new { Id = city.id, area = "Admin" })')"
+                                    class="btn btn-sm btn-danger me-2">
+                                @Actions.Delete
+                            </button>
+
+                            @* Edit Link *@
+                            <a asp-action="CityForm" asp-controller="City" asp-area="Admin" asp-route-Id="@city.id" class="btn btn-sm btn-info">@Actions.Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.20.0/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/pluginjs/javascript.js"></script>
+    <script>
+        // هذه الدالة ينادي عليها زر الحذف لتبدأ عملية التأكيد
+        function DeleteFunction(deleteUrl) {
+            AlertPlugins.DeletePluginfunction(deleteUrl);
+        }
+    </script>
+    @if (TempData["MessageType"] != null)
+    {
+        <script>
+            $(document).ready(function() {
+                let messageCase = parseInt(@TempData["MessageType"]);
+                console.log("messageCase value from TempData:", messageCase); // للتشخيص
+
+                switch(messageCase) {
+                    case 1: // رسالة نجاح الحفظ
+                        AlertPlugins.success('@Messages.SaveSuccessTitle', '@Messages.SaveSuccessMessage');
+                        break;
+                    case 2: // رسالة فشل الحفظ
+                        AlertPlugins.ErrorFunction('@Messages.SaveFailedTitle', '@Messages.SaveFailedMessage');
+                        break;
+                    case 3: // رسالة نجاح الحذف (بعد الـ redirect). هنا الحذف تم بالفعل.
+                        AlertPlugins.success('@Messages.DeleteSuccessTitle', '@Messages.DeleteSucessMessage');
+                        break;
+                    case 4: // رسالة فشل الحذف (بعد الـ redirect)
+                        AlertPlugins.ErrorFunction('@Messages.DeleteFailedTitle', '@Messages.DeleteFailedMessage');
+                        break;
+                    default:
+                        console.log("Unknown messageCase:", messageCase);
+                        break;
+                }
+            });
+        </script>
+    }
+}

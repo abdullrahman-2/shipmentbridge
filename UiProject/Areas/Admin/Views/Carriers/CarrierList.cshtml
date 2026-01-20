@@ -1,0 +1,54 @@
+﻿@model IEnumerable<BussinesLayer.Dto.DtoCarrier>
+
+ 
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+ 
+             @if (TempData["MessageType"] != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    @TempData["MessageType"]
+                </div>
+            }
+
+            <p>
+                <a asp-action="CarrierForm" asp-controller="Carriers" asp-area="Admin" class="btn btn-gradient-primary">@Actions.AddNew</a> @* ممكن تحتاج تعرف Actions.AddNewCarrier *@
+            </p>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                         <th>Carrier Name</th>
+                        <th>@Labels.Actions</th>  
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                
+                                <td>@item.CarrierName</td>
+                                <td>
+                                    <a asp-action="CarrierForm" asp-controller="Carriers" asp-area="Admin" asp-route-id="@item.id" class="btn btn-sm btn-gradient-info">@Actions.Edit</a>
+                                    <a asp-action="Delete" asp-controller="Carriers" asp-area="Admin" asp-route-id="@item.id" class="btn btn-sm btn-gradient-danger"
+                                       onclick="return confirm(;">@Actions.Delete</a>  
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center"></td>  
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+ 

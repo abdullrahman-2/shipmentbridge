@@ -1,0 +1,6 @@
+@RepositryProject_HostAddress = http://localhost:5034
+
+GET {{RepositryProject_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

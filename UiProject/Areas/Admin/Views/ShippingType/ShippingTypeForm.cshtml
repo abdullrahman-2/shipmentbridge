@@ -1,0 +1,42 @@
+﻿@model DtoShippingType
+
+@section Links {
+    <link rel="stylesheet" href="~/Admin/assets/vendors/select2/select2.min.css">
+    <link rel="stylesheet" href="~/Admin/assets/vendors/select2-bootstrap-theme/select2-bootstrap.min.css">
+}
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">@Shipping.ShippingTypes</h4>
+            <form asp-controller="ShippingType" asp-action="save" asp-area="admin" enctype="multipart/form-data" class="forms-sample">
+                <div class="form-group">
+                    <label for="inputName">@Labels.NameAr</label>
+                    <input asp-for="ShippingTypeAname" type="text" class="form-control" id="inputName" placeholder="@Labels.NameAr">
+                    <span asp-validation-for="ShippingTypeAname" class="text-danger" data-valmsg-for="inputName" data-valmsg-replace="true"></span>
+                </div>
+                <div class="form-group">
+                    <label for="inputEmail">@Labels.NameEn</label>
+                    <input asp-for="ShippingTypeEname" type="text" class="form-control" id="inputEmail" placeholder="@Labels.NameEn">
+                    <input asp-for="id" type="hidden" class="form-control" id="inputEmail">
+
+                    <span asp-validation-for="ShippingTypeEname" class="text-danger" data-valmsg-for="inputEmail" data-valmsg-replace="true"></span>
+                </div>
+                <div class="form-group">
+                    <label for="inputPassword">@Labels.Factor</label>
+                    <input type="text" asp-for="ShippingFactor" class="form-control" id="inputPassword" placeholder="@Labels.Factor">
+                    <span asp-validation-for="ShippingFactor" class="text-danger" data-valmsg-for="inputPassword" data-valmsg-replace="true"></span>
+                </div>
+                <button type="submit" class="btn btn-gradient-primary me-2">Submit</button>
+                <button type="reset" class="btn btn-light">Cancel</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Admin/assets/vendors/select2/select2.min.js"></script>
+    <script src="~/Admin/assets/vendors/typeahead.js/typeahead.bundle.min.js"></script>
+    <script src="~/Admin/assets/js/file-upload.js"></script>
+    <script src="~/Admin/assets/js/typeahead.js"></script>
+    <script src="~/Admin/assets/js/select2.js"></script>
+}

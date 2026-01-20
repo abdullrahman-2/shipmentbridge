@@ -1,0 +1,299 @@
+﻿@section Links {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <link href="~/modules/adminstyle.css" rel="stylesheet" />
+
+}
+<div class="content-wrapper">
+    <div class="page-header">
+        <h3 class="page-title"> Create New Shipment </h3>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/admin">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Shipment Form</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Shipment Status Timeline using jQuery plugin style -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4 class="card-title">Shipment Status</h4>
+            <div id="shipment-status-timeline" class="timeline">
+                <div class="timeline-step" data-status="Created">Created</div>
+                <div class="timeline-step" data-status="Approved">Approved</div>
+                <div class="timeline-step" data-status="ReadyToShip">Ready for Ship</div>
+                <div class="timeline-step" data-status="Shipped">Shipped</div>
+                <div class="timeline-step" data-status="Delivered">Delivered</div>
+                <div class="timeline-step" data-status="Returned">Returned</div>
+            </div>
+        </div>
+    </div>
+
+    <form id="shipmentForm" class="forms-sample steps" method="post" enctype="multipart/form-data">
+        <div class="wizard-progress-container mb-4">
+            <ul id="progressbar" class="wizard-progress">
+                <li class="active">Where From</li>
+                <li>Where Going</li>
+                <li>What</li>
+                <li>How</li>
+                 <li>Complete</li>
+            </ul>
+        </div>
+
+        <!-- Step 1 -->
+        <fieldset>
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Sender Information</h4>
+                    <div class="row">
+                        <div class="form-group col-md-4">
+                            <label>Country</label>
+                            <select class="form-control" name="Sendercountry" required>
+                                <option value="">Select</option>
+                                <option>United States</option>
+                                <option>Germany</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Company or Name</label>
+                            <input name="SenderName" class="form-control" required />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Contact</label>
+                            <input name="Contact" class="form-control" required />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label>Address</label>
+                            <input name="Address" class="form-control" required />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Postal Code</label>
+                            <input name="PostalCode" class="form-control" required />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>City</label>
+                            <select name="SenderCityId" class="form-control" required>
+                                <option>New York</option>
+                                <option>Berlin</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Other Address Info</label>
+                            <input name="OtherAddress" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-4">
+                            <label>Email</label>
+                            <input type="email" name="Email" class="form-control" required />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Phone</label>
+                            <input name="Phone" class="form-control" required />
+                        </div>
+                        <div class="form-group col-md-4 d-flex align-items-center">
+                            <div class="form-check">
+                                <label class="form-check-label">
+                                    <input type="checkbox" class="form-check-input" name="IsDefaultSender" checked />
+                                    Use this as my default address
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <input type="button" name="next" class="btn btn-primary next action-button" value="Continue" />
+                        <input type="reset" class="btn btn-light" value="Cancel Shipment" />
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Step 2: Receiver Info -->
+        <fieldset style="display: none;">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Receiver Information</h4>
+                    <div class="row">
+                        <div class="form-group col-md-4">
+                            <label>Country</label>
+                            <select name="ReciverCountry" class="form-control" required>
+                                <option>United States</option>
+                                <option>Germany</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Company or Name</label>
+                            <input type="text" class="form-control" name="ReciverName" required />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Contact</label>
+                            <input type="text" class="form-control" name="ReciverContact" required />
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label>Address</label>
+                            <input type="text" class="form-control" name="ReciverAddress" required />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Postal Code</label>
+                            <input type="text" class="form-control" name="ReciverPostalCode" required />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>City</label>
+                            <select name="ReciverCity" class="form-control" required>
+                                <option>New York</option>
+                                <option>Berlin</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Other Address</label>
+                            <input type="text" class="form-control" name="ReciverOtherAddress" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Email</label>
+                            <input type="email" class="form-control" name="ReciverEmail" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Phone</label>
+                            <input type="text" class="form-control" name="ReciverPhone" />
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <input type="button" name="previous" class="btn btn-secondary previous action-button" value="Previous" />
+                        <input type="button" name="next" class="btn btn-primary next action-button" value="Continue" />
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Step 3: Package Info -->
+        <fieldset style="display: none;">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Package Information</h4>
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label>Shipping Packaging</label>
+                            <select name="PackageType" class="form-control" required>
+                                <option>Customer packaging</option>
+                                <option>2kg</option>
+                                <option>10kg</option>
+                                <option>20kg</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Weight (lbs)</label>
+                            <input name="Weight" class="form-control" required />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Length (in)</label>
+                            <input name="Length" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Width (in)</label>
+                            <input name="Width" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Height (in)</label>
+                            <input name="Height" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Declared Value (USD)</label>
+                            <input name="PackageValue" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <input type="button" name="previous" class="btn btn-secondary previous action-button" value="Previous" />
+                        <input type="button" name="next" class="btn btn-primary next action-button" value="Continue" />
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Step 4: Shipping Method -->
+        <fieldset style="display: none;">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Shipping Method</h4>
+                    <div class="row">
+                    
+                       
+                        <div class="form-group col-md-6">
+                            <label>Shipping Type</label>
+                            <select name="ShippingType" class="form-control">
+                                <option>Standard</option>
+                                <option>Express</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Pickup Date</label>
+                            <input name="ShipingDate" type="datetime" class="form-control datetimepicker1" placeholder="Date" />
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <input type="button" name="previous" class="btn btn-secondary previous action-button" value="Previous" />
+                        <input type="button" name="next" class="btn btn-primary next action-button" value="Continue" />
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+
+        <!-- Step 7: Complete -->
+        <fieldset style="display: none;">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h1 class="text-success">Thank you for creating your shipment!</h1>
+                    <p>You will receive a confirmation email shortly.</p>
+
+
+                    <div class="form-group" id="deliveryManWrapper" style="display: none;">
+                        <label for="DeliveryManId">Assign Delivery Man</label>
+                        <select id="DeliveryManId" class="form-control" name="DeliveryManId">
+                            <option value="">-- Select --</option>
+                            <option value="1">Ahmed Ali</option>
+                            <option value="2">Sara Kamal</option>
+                            <option value="3">Mohamed Youssef</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="deliveryDateWrapper" style="display: none;">
+                        <label for="DeliveryDate">Delivery Date</label>
+                        <input type="date" class="form-control" id="DeliveryDate" name="DeliveryDate" />
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <input type="button" name="previous" class="btn btn-secondary previous action-button" value="Previous" />
+
+                        <input type="submit" name="submit" id="mainButton" class="btn btn-success submit action-button" value="Submit" />
+                        <input type="submit" name="submit" id="secandryButton" style="display: none;"
+                               class="btn btn-danger submit action-button" value="Submit" />
+
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+    </form>
+</div>
+
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="~/modules/apphelper.js"></script>
+    <script src="~/modules/apiclient.js"></script>
+    <script src="~/modules/countriesservice.js"></script>
+    <script src="~/modules/cititesservice.js"></script>
+    <script src="~/modules/shippingtypesservice.js"></script>
+    <script src="~/modules/shippingpackgingservice.js"></script>
+    <script src="~/modules/carriersservice.js"></script>
+    <script src="~/modules/shipment/shipmentservice.js"></script>
+    <script src="~/modules/shipment/managepagecontrols.js"></script>
+    <script src="~/modules/shipment/pageevents.js"></script>
+    <script src="~/modules/shipment/show.js"></script>
+    <script src="~/modules/shipment/adminactions.js"></script>
+    <script src="~/modules/shipment/editwizerd.js"></script>
+}
+

@@ -1,0 +1,89 @@
+﻿@using WebAPI.Services
+@model PagedResult<DtoShippment>
+
+<div class="wshipping-content-block wshipping-breadcroumb inner-bg-1">
+    <div class="container">
+     
+    </div>
+</div>
+
+<div class="wshipping-content-block">
+    <div class="container-fluid px-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="order-list bg-white p-4 shadow-sm rounded">
+                  
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle" style="font-size: 0.85rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Dates (Ship/Del)</th>
+                                    <th>Sender Info</th>
+                                    <th>Receiver Info</th>
+                                    <th>Specs (Dim/Wt)</th>
+                                    <th>Values</th>
+                                    <th class="text-center">Action</th>
+                                     
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var shipment in Model.Items)
+                                {
+                                    <tr>
+                                        <td class="fw-bold text-primary">@shipment.id</td>
+                                        <td>
+                                            <div><strong>S:</strong> @shipment.ShipingDate.ToShortDateString()</div>
+                                            <div class="text-muted"><strong>D:</strong> @shipment.DelivryDate.ToShortDateString()</div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold">@shipment.Sender.SenderName</div>
+                                            <small class="text-muted">@shipment.Sender.Phone</small>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold">@shipment.Receiver.ReceiverName</div>
+                                            <small class="text-muted">@shipment.Receiver.Phone</small>
+                                        </td>
+                                        <td>
+                                            <div>@shipment.Length x @shipment.Width x @shipment.Height</div>
+                                            <div class="badge bg-light text-dark">@shipment.Weight KG</div>
+                                        </td>
+                                        <td>
+                                            <div class="small">Val: @shipment.PackageValue.ToString("C")</div>
+                                            <div class="fw-bold text-dark">Rate: @shipment.ShippingRate.ToString("C")</div>
+                                        </td>
+                                     
+                                        <td class="text-center">
+                                            <a href=" edit/@shipment.id" class="btn btn-warning btn-sm text-white" title="Edit Details">Edit</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    @if (Model.TotalCount > 0)
+                    {
+                        var pageSize = Model.PageSize;
+                        <nav aria-label="Page navigation" class="mt-4">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                                    <a class="page-link" asp-action="List" asp-route-pageSize="@pageSize" asp-route-currentPage="@(Model.CurrentPage - 1)">Previous</a>
+                                </li>
+                                @for (int i = 1; i <= Model.TotalPages; i++)
+                                {
+                                    <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                                        <a class="page-link" asp-action="List" asp-route-pageSize="@pageSize" asp-route-currentPage="@i">@i</a>
+                                    </li>
+                                }
+                                <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                                    <a class="page-link" asp-action="List" asp-route-pageSize="@pageSize" asp-route-currentPage="@(Model.CurrentPage + 1)">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
